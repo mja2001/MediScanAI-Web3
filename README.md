@@ -26,19 +26,16 @@ India has only **1 radiologist per 100,000 people**. Millions of medical images 
 - React 18 + TypeScript
 - TailwindCSS + Shadcn UI
 - ethers.js for Web3
+  
 **Backend:**
 - Node.js + Express
 - PostgreSQL with Drizzle ORM
 - RESTful APIs
+
 **Web3:**
 - Ethereum / Polygon
 - IPFS for decentralized storage
 - Smart Contracts (Solidity)
-## Getting Started
-### Prerequisites
-- Node.js 18+
-- PostgreSQL database
-- MetaMask wallet
 
 Architecture
 ┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐
@@ -51,15 +48,6 @@ Architecture
 │   MetaMask      │     │      IPFS       │
 │   (Web3 Auth)   │     │   (Storage)     │
 └─────────────────┘     └─────────────────┘
-
-API Endpoints
-Method	Endpoint	Description
-GET	/api/scans	 Get user's medical scans
-POST	/api/scans	 Create new scan analysis
-GET	/api/records	 Get medical records
-POST	/api/payments	 Process crypto payment
-GET	/api/permissions Get access permissions
-POST	/api/permissions Grant data access
 
 Security
 HIPAA Compliant architecture
