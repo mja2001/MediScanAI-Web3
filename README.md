@@ -37,19 +37,6 @@ India has only **1 radiologist per 100,000 people**. Millions of medical images 
 - IPFS for decentralized storage
 - Smart Contracts (Solidity)
 
-Architecture
-
-┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐
-│   React App     │────▶│  Express API    │────▶│   PostgreSQL    │
-│   (Frontend)    │     │   (Backend)     │     │   (Database)    │
-└─────────────────┘     └─────────────────┘     └─────────────────┘
-        │                       │
-        ▼                       ▼
-┌─────────────────┐     ┌─────────────────┐
-│   MetaMask      │     │      IPFS       │
-│   (Web3 Auth)   │     │   (Storage)     │
-└─────────────────┘     └─────────────────┘
-
 Security
 HIPAA Compliant architecture
 End-to-end encryption for medical data
