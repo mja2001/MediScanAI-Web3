@@ -51,6 +51,7 @@ Architecture
 │   MetaMask      │     │      IPFS       │
 │   (Web3 Auth)   │     │   (Storage)     │
 └─────────────────┘     └─────────────────┘
+
 API Endpoints
 Method	Endpoint	Description
 GET	/api/scans	 Get user's medical scans
@@ -59,6 +60,7 @@ GET	/api/records	 Get medical records
 POST	/api/payments	 Process crypto payment
 GET	/api/permissions Get access permissions
 POST	/api/permissions Grant data access
+
 Security
 HIPAA Compliant architecture
 End-to-end encryption for medical data
