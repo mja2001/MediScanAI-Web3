@@ -37,7 +37,8 @@ India has only **1 radiologist per 100,000 people**. Millions of medical images 
 - IPFS for decentralized storage
 - Smart Contracts (Solidity)
 
-Security
+Security:
+
 HIPAA Compliant architecture
 End-to-end encryption for medical data
 Patient-controlled access via blockchain
