@@ -38,6 +38,7 @@ India has only **1 radiologist per 100,000 people**. Millions of medical images 
 - Smart Contracts (Solidity)
 
 Architecture
+
 ┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐
 │   React App     │────▶│  Express API    │────▶│   PostgreSQL    │
 │   (Frontend)    │     │   (Backend)     │     │   (Database)    │
