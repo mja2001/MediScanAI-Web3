@@ -39,22 +39,7 @@ India has only **1 radiologist per 100,000 people**. Millions of medical images 
 - Node.js 18+
 - PostgreSQL database
 - MetaMask wallet
-### Installation
-```bash
-# Clone the repository
-git clone https://github.com/mja2001/MediScanAI-Web3.git
-cd MediScanAI-Web3
-# Install dependencies
-npm install
-# Set up environment variables
-cp .env.example .env
-# Push database schema
-npm run db:push
-# Start development server
-npm run dev
-Environment Variables
-DATABASE_URL=your_postgresql_url
-SESSION_SECRET=your_session_secret
+
 Architecture
 ┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐
 │   React App     │────▶│  Express API    │────▶│   PostgreSQL    │
@@ -68,29 +53,18 @@ Architecture
 └─────────────────┘     └─────────────────┘
 API Endpoints
 Method	Endpoint	Description
-GET	/api/scans	Get user's medical scans
-POST	/api/scans	Create new scan analysis
-GET	/api/records	Get medical records
-POST	/api/payments	Process crypto payment
-GET	/api/permissions	Get access permissions
-POST	/api/permissions	Grant data access
+GET	/api/scans	 Get user's medical scans
+POST	/api/scans	 Create new scan analysis
+GET	/api/records	 Get medical records
+POST	/api/payments	 Process crypto payment
+GET	/api/permissions Get access permissions
+POST	/api/permissions Grant data access
 Security
 HIPAA Compliant architecture
 End-to-end encryption for medical data
 Patient-controlled access via blockchain
 Immutable audit logs for all data access
-Contributing
-Contributions are welcome! Please read our Contributing Guide first.
 
-Fork the repository
-Create your feature branch (git checkout -b feature/AmazingFeature)
-Commit your changes (git commit -m 'Add some AmazingFeature')
-Push to the branch (git push origin feature/AmazingFeature)
-Open a Pull Request
 License
 This project is licensed under the MIT License - see the LICENSE file for details.
 
-Acknowledgments
-Built for ETHIndia / Web3 Healthcare Hackathon
-Inspired by the need to democratize healthcare diagnostics
-Thanks to all contributors and the Web3 community
