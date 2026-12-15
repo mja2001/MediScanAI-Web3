@@ -1,49 +1,78 @@
-# MediScan AI - Web3 Medical Diagnostics Platform
+# MediScan RT
 
-## Overview
-MediScan AI combines cutting-edge deep learning models with blockchain technology to provide:
-- **AI-Powered Medical Image Analysis** - Rapid disease detection from X-rays, retinal scans, and skin lesions
-- **Decentralized Storage** - Medical records stored on IPFS with blockchain verification
-- **Patient Data Sovereignty** - Full control over who accesses your medical data via smart contracts
-- **Crypto Payments** - Pay for diagnostics with ETH, USDC, or USDT
+**On-device medical imaging triage for QNX-powered edge devices.**
+
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Base44-blue)](https://snobbish-med-scan-flow.base44.app/)
+[![Hackathon](https://img.shields.io/badge/QNX%20Global%20Hackathon-Edge%20AI-orange)](https://qnx.devpost.com)
+
+MediScan RT delivers a fast, structured first read of medical scans (e.g., chest radiographs) **entirely on-device**. No network required for inference. Image data never leaves the device.
+
+Ideal for clinics without radiologists, field settings with unreliable connectivity, and environments where privacy and latency are critical.
+
 ## The Problem
-India has only **1 radiologist per 100,000 people**. Millions of medical images go unanalyzed, leading to missed early-stage diagnoses. MediScan AI becomes the tireless second pair of eyes that can help bridge this critical gap.
-## Features
-### AI Diagnostics
-| Scan Type | Accuracy | Conditions Detected |
-|-----------|----------|---------------------|
-| Chest X-Ray | 94.2% | Pneumonia, TB, COVID-19, Lung Cancer |
-| Retinal Scan | 93.5% | Diabetic Retinopathy |
-| Skin Lesion | 91.8% | Melanoma, Carcinoma |
-### Web3 Integration
-- **Wallet Connection** - MetaMask, WalletConnect support
-- **IPFS Storage** - Decentralized medical image storage
-- **Blockchain Records** - Immutable audit trail on Ethereum/Polygon
-- **Smart Contract Access Control** - Grant/revoke data access permissions
-- **NFT Certificates** - Verified diagnostic reports as NFTs
+
+The bottleneck in medical imaging is not the scanner — it is everything after it.
+
+- **Radiologist gap**: Scans in district clinics can wait days for interpretation.
+- **Uplink gap**: Cloud models fail where bandwidth, uptime, or accounts are missing.
+- **Consent gap**: Uploading patient scans creates privacy and regulatory friction.
+
+MediScan RT targets the first five minutes after a scan: a structured, explainable triage that helps decide treat / wait / refer.
+
+## Pipeline
+
+One device. Four steps. Zero round trips.
+
+1. **Capture** — Frame grab from sensor, normalized and windowed locally.
+2. **Infer** — Quantized ONNX model on ARM SoC + NPU under QNX real-time scheduler.
+3. **Explain** — Structured triage card: quality check, findings + per-finding confidence, escalation flag.
+4. **Escalate** — Text summary and decision only leave the device. Never the image.
+
 ## Tech Stack
-**Frontend:**
-- React 18 + TypeScript
-- TailwindCSS + Shadcn UI
-- ethers.js for Web3
-  
-**Backend:**
-- Node.js + Express
-- PostgreSQL with Drizzle ORM
-- RESTful APIs
 
-**Web3:**
-- Ethereum / Polygon
-- IPFS for decentralized storage
-- Smart Contracts (Solidity)
+| Component | Technology |
+|-----------|------------|
+| OS | QNX Neutrino RTOS (hard real-time) |
+| Compute | ARM SoC with on-die NPU |
+| Runtime | Quantized ONNX graph |
+| Output | Structured triage card (text) |
+| Data | Local-only image store |
 
-Security:
+## Design Targets
 
-HIPAA Compliant architecture
-End-to-end encryption for medical data
-Patient-controlled access via blockchain
-Immutable audit logs for all data access
+- **< 300 ms** end-to-end inference
+- **0 bytes** of image data off-device
+- **≤ 4 GB** memory footprint
 
-License
-This project is licensed under the MIT License - see the LICENSE file for details.
+## Live Demo
 
+Upload a chest radiograph (PNG/JPG) to see the simulated triage card:
+
+**https://snobbish-med-scan-flow.base44.app/**
+
+The web demo simulates the on-device output. On the target hardware, everything runs locally.
+
+## Project Status
+
+Research prototype submitted to the **QNX Global Hackathon — Edge AI challenge**.
+
+This repository contains source notes, architecture, model guidance, and build instructions for the edge pipeline.
+
+## Getting Started
+
+```bash
+# Clone the repo
+git clone https://github.com/mja2001/MediScan-Edge.git
+cd MediScan-Edge
+
+# See architecture and build notes
+cat docs/ARCHITECTURE.md
+```
+
+## License
+
+MIT — see [LICENSE](LICENSE)
+
+---
+
+**MediScan RT** · Built for the edge · QNX Neutrino · Privacy by design
